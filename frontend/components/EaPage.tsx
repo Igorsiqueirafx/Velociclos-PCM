@@ -158,6 +158,7 @@ export default function EaPage() {
             <ResponsiveVideoEmbed
               videoId={VIDEO_ID}
               title="Vídeo demonstrativo Velociclos PCM"
+              activateOnMount
               params={{ showinfo: '0', iv_load_policy: '3', disablekb: '0', fs: '1' }}
             />
           </div>

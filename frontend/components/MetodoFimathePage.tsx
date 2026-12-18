@@ -100,6 +100,7 @@ export default function MetodoFimathePage() {
               <ResponsiveVideoEmbed
                 videoId="HM0cOcrXwaM"
                 title="Fimathe O Legado de Marcelo Ferreira"
+                poster="https://img.youtube.com/vi/HM0cOcrXwaM/hqdefault.jpg"
                 params={{ showinfo: '0', iv_load_policy: '3', disablekb: '0', fs: '1' }}
               />
             </div>
@@ -112,6 +113,7 @@ export default function MetodoFimathePage() {
                   <ResponsiveVideoEmbed
                     videoId={aula.videoId}
                     title={aula.title}
+                    poster={`https://img.youtube.com/vi/${aula.videoId}/hqdefault.jpg`}
                     params={{ showinfo: '0', iv_load_policy: '3', disablekb: '0', fs: '1' }}
                   />
                 </div>

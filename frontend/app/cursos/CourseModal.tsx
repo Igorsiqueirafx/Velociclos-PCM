@@ -54,6 +54,7 @@ export default function CourseModal({
             <ResponsiveVideoEmbed
               videoId={videoId}
               title={currentLesson.title}
+              poster={currentLesson.thumbnail || undefined}
               params={{ showinfo: '0', iv_load_policy: '3', disablekb: '0', fs: '1' }}
               onEnded={handleVideoEnded}
             />
