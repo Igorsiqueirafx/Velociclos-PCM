@@ -43,7 +43,7 @@ describe('HomeHero market word', () => {
     expect(getAnimatedTerm()).toHaveTextContent('Mercado')
     expect(heading).toHaveAccessibleName('Opere o Mercado 24/7 com Velociclos PCM')
 
-    for (const term of ['Forex', 'Ouro', 'Gráfico', 'Dólar', 'Libra', 'Euro', 'Yen', 'BTC']) {
+    for (const term of ['Forex', 'Ouro', 'Gráfico', 'Dólar', 'Euro', 'Yen', 'BTC']) {
       act(() => {
         vi.advanceTimersByTime(2600)
       })

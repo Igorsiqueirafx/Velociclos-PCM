@@ -11,7 +11,6 @@ const MARKET_WORDS = [
   { value: 'Ouro', color: 'text-[#e0b84c]' },
   { value: 'Gráfico', color: 'text-[#8cc8ff]' },
   { value: 'Dólar', color: 'text-[#57d99d]' },
-  { value: 'Libra', color: 'text-[#bd9cff]' },
   { value: 'Euro', color: 'text-[#79a9ff]' },
   { value: 'Yen', color: 'text-[#ff9388]' },
   { value: 'BTC', color: 'text-[#ffad42]' },
