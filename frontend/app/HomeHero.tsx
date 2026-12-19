@@ -93,23 +93,25 @@ export default function HomeHero() {
           <div className="flex flex-col gap-8">
             <h1
               aria-label="Opere o Mercado 24/7 com Velociclos PCM"
-              className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white tracking-tighter"
+              className="text-balance text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white tracking-tighter"
             >
-              Opere o{' '}
-              <span className="inline-grid align-bottom whitespace-nowrap">
-                <span aria-hidden="true" className="invisible col-start-1 row-start-1">
-                  Mercado
-                </span>
-                <span
-                  key={marketWord.value}
-                  data-market-term
-                  aria-hidden="true"
-                  className={`col-start-1 row-start-1 animate-fade-in-up transition-colors duration-300 motion-reduce:animate-none motion-reduce:transition-none ${marketWord.color}`}
-                >
-                  {marketWord.value}
+              <span className="block">
+                Opere o{' '}
+                <span className="inline-grid align-bottom whitespace-nowrap">
+                  <span aria-hidden="true" className="invisible col-start-1 row-start-1">
+                    Mercado
+                  </span>
+                  <span
+                    key={marketWord.value}
+                    data-market-term
+                    aria-hidden="true"
+                    className={`col-start-1 row-start-1 animate-fade-in-up transition-colors duration-300 motion-reduce:animate-none motion-reduce:transition-none ${marketWord.color}`}
+                  >
+                    {marketWord.value}
+                  </span>
                 </span>
               </span>
-              <span className="block">24/7 com Velociclos PCM</span>
+              <span className="mt-1 block text-[0.68em] leading-tight">24/7 com Velociclos PCM</span>
             </h1>
             <p className="text-lg sm:text-xl text-[#b0b0b0] max-w-2xl leading-relaxed">
               Descubra o poder do trading automatizado com inteligência artificial.
