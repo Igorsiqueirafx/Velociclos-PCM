@@ -1,6 +1,7 @@
 ﻿import './globals.css'
 import './glassify.css'
 import Script from 'next/script'
+import { Analytics } from '@vercel/analytics/next'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 
@@ -75,6 +76,7 @@ export default async function RootLayout({
           {children}
         </main>
         <Footer />
+        <Analytics />
       </body>
     </html>
   )

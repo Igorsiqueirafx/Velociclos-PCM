@@ -10,7 +10,25 @@ export const metadata: Metadata = {
 
 export const dynamic = 'force-dynamic'
 
-async function getAllVideos() {
+type ChannelVideo = {
+  videoId: string
+  title: string
+  description?: string
+  thumbnail: string
+  publishedAt: string
+}
+
+function isChannelVideo(value: unknown): value is ChannelVideo {
+  if (!value || typeof value !== 'object') return false
+  const video = value as Record<string, unknown>
+  return typeof video.videoId === 'string'
+    && typeof video.title === 'string'
+    && (video.description === undefined || typeof video.description === 'string')
+    && typeof video.thumbnail === 'string'
+    && typeof video.publishedAt === 'string'
+}
+
+async function getAllVideos(): Promise<{ videos: ChannelVideo[]; failed: boolean }> {
   try {
     const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://velociclos-api.vercel.app'
     const res = await fetch(`${backendUrl}/api/youtube/channel-videos`, {
@@ -21,15 +39,20 @@ async function getAllVideos() {
       throw new Error(`Failed to fetch channel videos: ${res.status}`)
     }
 
-    return res.json()
+    const videos: unknown = await res.json()
+    if (!Array.isArray(videos) || !videos.every(isChannelVideo)) {
+      throw new Error('Invalid channel videos response')
+    }
+
+    return { videos, failed: false }
   } catch (error) {
     logEvent('channel_videos_load', 'error', 'Failed to load channel videos', { error: error instanceof Error ? error.message : String(error) })
-    return []
+    return { videos: [], failed: true }
   }
 }
 
 export default async function VideosPage() {
-  const videos = await getAllVideos()
+  const { videos, failed } = await getAllVideos()
 
   return (
     <main className="min-h-screen bg-gradient-to-b from-[#0a0a12] via-[#0f0f19] to-[#1a1f25]">
@@ -79,6 +102,14 @@ export default async function VideosPage() {
                 ))}
               </div>
             </>
+          ) : failed ? (
+            <div className="text-center py-20">
+              <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-[#1e1e1e] flex items-center justify-center">
+                <i className="fas fa-exclamation-circle text-3xl text-[#3a3a3c]" />
+              </div>
+              <h3 className="text-xl font-semibold text-white mb-2">Não foi possível carregar os vídeos</h3>
+              <p className="text-[#8a8a8d] mb-6">Tente novamente mais tarde.</p>
+            </div>
           ) : (
             <div className="text-center py-20">
               <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-[#1e1e1e] flex items-center justify-center">

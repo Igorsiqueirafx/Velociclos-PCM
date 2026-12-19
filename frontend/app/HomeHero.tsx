@@ -5,13 +5,27 @@ import { logEvent } from '@/lib/logging'
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 
+const MARKET_WORDS = [
+  { value: 'Mercado', color: 'text-[#d8b456]' },
+  { value: 'Forex', color: 'text-[#64a9ff]' },
+  { value: 'Ouro', color: 'text-[#e0b84c]' },
+  { value: 'Gráfico', color: 'text-[#8cc8ff]' },
+  { value: 'Dólar', color: 'text-[#57d99d]' },
+  { value: 'Euro', color: 'text-[#79a9ff]' },
+  { value: 'Yen', color: 'text-[#ff9388]' },
+  { value: 'BTC', color: 'text-[#ffad42]' },
+] as const
+
+const MARKET_WORD_INTERVAL_MS = 2600
+
 export default function HomeHero() {
-  const [backgroundMotionAllowed, setBackgroundMotionAllowed] = useState(false)
+  const [motionAllowed, setMotionAllowed] = useState(false)
+  const [marketWordIndex, setMarketWordIndex] = useState(0)
   const backgroundVideoRef = useRef<HTMLVideoElement>(null)
 
   useEffect(() => {
     const motionPreference = window.matchMedia('(prefers-reduced-motion: no-preference)')
-    const updateMotionPreference = () => setBackgroundMotionAllowed(motionPreference.matches)
+    const updateMotionPreference = () => setMotionAllowed(motionPreference.matches)
 
     updateMotionPreference()
     motionPreference.addEventListener('change', updateMotionPreference)
@@ -19,9 +33,19 @@ export default function HomeHero() {
   }, [])
 
   useEffect(() => {
+    if (!motionAllowed) return
+
+    const intervalId = window.setInterval(() => {
+      setMarketWordIndex((index) => (index + 1) % MARKET_WORDS.length)
+    }, MARKET_WORD_INTERVAL_MS)
+
+    return () => window.clearInterval(intervalId)
+  }, [motionAllowed])
+
+  useEffect(() => {
     const video = backgroundVideoRef.current
     if (!video) return
-    if (!backgroundMotionAllowed) {
+    if (!motionAllowed) {
       video.pause()
       return
     }
@@ -33,7 +57,9 @@ export default function HomeHero() {
         errorMessage: error instanceof Error ? error.message : String(error),
       })
     })
-  }, [backgroundMotionAllowed])
+  }, [motionAllowed])
+
+  const marketWord = MARKET_WORDS[marketWordIndex]
 
   return (
     <section className="relative min-h-[70vh] flex items-center overflow-hidden">
@@ -50,11 +76,11 @@ export default function HomeHero() {
           className="absolute inset-0 h-full w-full object-cover opacity-30"
           aria-hidden="true"
           tabIndex={-1}
-          autoPlay={backgroundMotionAllowed}
+          autoPlay={motionAllowed}
           muted
           loop
           playsInline
-          preload={backgroundMotionAllowed ? 'metadata' : 'none'}
+          preload={motionAllowed ? 'metadata' : 'none'}
           poster="/bg-capa-marcelo.png"
         >
           <source src="/bg-metodo-fimathe.mp4" type="video/mp4" />
@@ -64,10 +90,27 @@ export default function HomeHero() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center min-h-[60vh]">
           <div className="flex flex-col gap-8">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white tracking-tighter">
-              Opere o
-              <span className="gradient-text"> Mercado</span>
-              <span className="block">24/7 com Velociclos PCM</span>
+            <h1
+              aria-label="Opere o Mercado 24/7 com Velociclos PCM"
+              className="text-balance text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white tracking-tighter"
+            >
+              <span className="block">
+                Opere o{' '}
+                <span className="inline-grid align-bottom whitespace-nowrap">
+                  <span aria-hidden="true" className="invisible col-start-1 row-start-1">
+                    Mercado
+                  </span>
+                  <span
+                    key={marketWord.value}
+                    data-market-term
+                    aria-hidden="true"
+                    className={`col-start-1 row-start-1 animate-fade-in-up transition-colors duration-300 motion-reduce:animate-none motion-reduce:transition-none ${marketWord.color}`}
+                  >
+                    {marketWord.value}
+                  </span>
+                </span>
+              </span>
+              <span className="mt-1 block text-[0.68em] leading-tight">24/7 com Velociclos PCM</span>
             </h1>
             <p className="text-lg sm:text-xl text-[#b0b0b0] max-w-2xl leading-relaxed">
               Descubra o poder do trading automatizado com inteligência artificial.
