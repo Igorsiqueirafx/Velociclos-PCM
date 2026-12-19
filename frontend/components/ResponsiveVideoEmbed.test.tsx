@@ -19,11 +19,15 @@ describe('ResponsiveVideoEmbed', () => {
     await user.click(screen.getByRole('button', { name: 'Carregar player de vídeo: Aula de exemplo' }))
 
     const iframe = screen.getByTitle<HTMLIFrameElement>('Aula de exemplo')
+    expect(screen.getByText('Carregando vídeo...')).toBeInTheDocument()
     const playerUrl = new URL(iframe.src)
     expect(playerUrl.origin).toBe('https://www.youtube-nocookie.com')
     expect(playerUrl.pathname).toBe('/embed/abc_1234567')
     expect(playerUrl.searchParams.get('start')).toBe('45')
     expect(iframe).toHaveAttribute('allowfullscreen')
+
+    fireEvent.load(iframe)
+    expect(screen.queryByText('Carregando vídeo...')).not.toBeInTheDocument()
   })
 
   it('preserves click-to-play activation and video completion callbacks', () => {

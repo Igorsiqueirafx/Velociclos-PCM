@@ -110,9 +110,10 @@ export default function ResponsiveVideoEmbed({
   }, [videoId, startTime, activateOnMount])
 
   const activate = useCallback(() => {
+    retry()
     setActivatedVideoId(videoId)
     setReloadKey((key) => key + 1)
-  }, [videoId])
+  }, [retry, videoId])
 
   const handleRetry = useCallback(() => {
     retry()
