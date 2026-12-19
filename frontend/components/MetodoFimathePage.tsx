@@ -18,6 +18,77 @@ const aulas: Aula[] = [
   { id: 'aula-06', title: 'AULA 05 - ANÁLISE NO OURO PART. 5', videoId: 'rYd_oE_z7vo' },
 ]
 
+function FimatheExperienceGallery() {
+  return (
+    <section className="bg-[#081321] py-16 text-white sm:py-20" aria-labelledby="experience-heading">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="mb-10 max-w-2xl">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#e0b84c]">
+            Fimathe Experience
+          </p>
+          <h2 id="experience-heading" className="text-balance font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
+            Aprendizado que acontece junto.
+          </h2>
+          <p className="mt-4 text-sm leading-6 text-[#c2cbd6] sm:text-base">
+            Registros dos encontros, das aulas presenciais e da comunidade que fazem parte da experiência Fimathe.
+          </p>
+        </div>
+
+        <div className="grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
+          <figure className="group relative min-h-[20rem] overflow-hidden rounded-2xl border border-white/10 bg-[#0d1a2a]">
+            <Image
+              src="/carrossel/13.webp"
+              alt="Marcelo Ferreira durante um encontro do Fimathe Experience"
+              fill
+              sizes="(max-width: 1024px) 100vw, 58vw"
+              className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#081321]/90 via-transparent to-transparent" aria-hidden="true" />
+            <figcaption className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
+              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#e0b84c]">
+                Fimathe Experience
+              </span>
+              <p className="mt-2 text-lg font-semibold text-white sm:text-xl">Conhecimento compartilhado ao vivo</p>
+            </figcaption>
+          </figure>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+            <figure className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 bg-[#0d1a2a]">
+              <Image
+                src="/carrossel/1.webp"
+                alt="Participantes em um encontro presencial do Método Fimathe Experience"
+                fill
+                sizes="(max-width: 1024px) 50vw, 38vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#081321]/85 via-transparent to-transparent" aria-hidden="true" />
+              <figcaption className="absolute inset-x-0 bottom-0 p-4 text-sm font-semibold text-white">
+                Encontros presenciais
+              </figcaption>
+            </figure>
+
+            <figure className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 bg-[#0d1a2a]">
+              <Image
+                src="/carrossel/4.webp"
+                alt="Participantes reunidos em um evento Fimathe"
+                fill
+                sizes="(max-width: 1024px) 50vw, 38vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#081321]/85 via-transparent to-transparent" aria-hidden="true" />
+              <figcaption className="absolute inset-x-0 bottom-0 p-4 text-sm font-semibold text-white">
+                Comunidade Fimathe
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 export default function MetodoFimathePage() {
   return (
     <>
@@ -136,6 +207,8 @@ export default function MetodoFimathePage() {
           </div>
         </div>
       </section>
+
+      <FimatheExperienceGallery />
 
       <section className="bg-[#081321] py-8 text-[#aeb9c6]" aria-label="Aviso de risco">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
