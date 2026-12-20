@@ -8,4 +8,5 @@ module.exports = {
   InMemorySubscriberRepository: require('./InMemorySubscriberRepository'),
   InMemoryDownloadRepository: require('./InMemoryDownloadRepository'),
   InMemoryPageRepository: require('./InMemoryPageRepository'),
+  InMemoryPlaylistRepository: require('./InMemoryPlaylistRepository'),
 };

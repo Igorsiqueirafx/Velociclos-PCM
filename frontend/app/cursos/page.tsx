@@ -38,7 +38,7 @@ export default async function CursosPage() {
   const courses = await getCourses()
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-[#0a0a12] via-[#0f0f19] to-[#1a1f25]">
+    <div className="min-h-screen bg-gradient-to-b from-[#0a0a12] via-[#0f0f19] to-[#1a1f25]">
       <CursosHero />
 
       <section className="py-20">
@@ -74,6 +74,6 @@ export default async function CursosPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

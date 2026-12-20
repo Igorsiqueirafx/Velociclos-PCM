@@ -43,6 +43,7 @@ class RepositoryFactory {
       const InMemorySubscriberRepository = require('./implementations/InMemorySubscriberRepository');
       const InMemoryDownloadRepository = require('./implementations/InMemoryDownloadRepository');
       const InMemoryPageRepository = require('./implementations/InMemoryPageRepository');
+      const InMemoryPlaylistRepository = require('./implementations/InMemoryPlaylistRepository');
 
       this.repositories = {
         courses: new InMemoryCourseRepository(config.initialData?.courses || []),
@@ -53,6 +54,7 @@ class RepositoryFactory {
         subscribers: new InMemorySubscriberRepository(config.initialData?.subscribers || []),
         downloads: new InMemoryDownloadRepository(config.initialData?.downloads || []),
         pages: new InMemoryPageRepository(config.initialData?.pages || []),
+        playlists: new InMemoryPlaylistRepository(config.initialData?.playlists || []),
       };
     }
 

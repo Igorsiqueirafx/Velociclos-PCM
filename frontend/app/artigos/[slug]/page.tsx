@@ -71,7 +71,7 @@ export default async function ArtigoPage({ params }: PageProps) {
     : null
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-[#0a0a12] via-[#121212] to-[#1a1a2e]">
+    <div className="min-h-screen bg-gradient-to-b from-[#0a0a12] via-[#121212] to-[#1a1a2e]">
       <article className="py-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto">
@@ -143,6 +143,6 @@ export default async function ArtigoPage({ params }: PageProps) {
           </div>
         </div>
       </article>
-    </main>
+    </div>
   )
 }

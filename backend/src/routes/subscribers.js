@@ -1,12 +1,13 @@
 const express = require('express');
 const { rateLimit } = require('../middleware/rateLimiter');
 const { logError } = require('../middleware/logger');
+const { authMiddleware } = require('../middleware/auth');
 const router = express.Router();
 
 const subscriberRateLimit = rateLimit({ windowMs: 60000, max: 5 });
 
 module.exports = (subscribersRepo) => {
-  router.get('/', async (req, res) => {
+  router.get('/', authMiddleware, async (req, res) => {
     try {
       const data = await subscribersRepo.findAll({ orderBy: 'created_at', ascending: false });
       res.json(data);

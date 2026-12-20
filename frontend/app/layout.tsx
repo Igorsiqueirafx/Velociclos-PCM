@@ -50,10 +50,6 @@ export default async function RootLayout({
            rel="stylesheet"
            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
          />
-         <link
-           rel="stylesheet"
-           href="https://unpkg.com/boxicons@2.1.4/dist/css/boxicons.min.css"
-         />
          {process.env.NEXT_PUBLIC_GA_ID && (
            <>
              <Script

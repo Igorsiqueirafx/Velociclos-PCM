@@ -8,6 +8,7 @@ const CertificateRepository = require('./CertificateRepository');
 const SubscriberRepository = require('./SubscriberRepository');
 const DownloadRepository = require('./DownloadRepository');
 const PageRepository = require('./PageRepository');
+const InMemoryPlaylistRepository = require('./implementations/InMemoryPlaylistRepository');
 
 // In-Memory Implementations (always available)
 const InMemoryBaseRepository = require('./implementations/InMemoryBaseRepository');
@@ -45,6 +46,7 @@ module.exports = {
   InMemorySubscriberRepository,
   InMemoryDownloadRepository,
   InMemoryPageRepository,
+  InMemoryPlaylistRepository,
 
   // Factory
   repositoryFactory,

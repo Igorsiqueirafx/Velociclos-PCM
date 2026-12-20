@@ -85,7 +85,7 @@ export default function HomeHero() {
         >
           <source src="/bg-metodo-fimathe.mp4" type="video/mp4" />
         </video>
-        <div className="absolute inset-0 z-10 bg-gradient-to-b from-[#000000]/90 to-[#121212]/80" />
+        <div className="absolute inset-0 z-10 bg-gradient-to-b from-[#081321]/90 to-[#081321]/85" />
       </div>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center min-h-[60vh]">
@@ -112,24 +112,24 @@ export default function HomeHero() {
               </span>
               <span className="mt-1 block text-[0.68em] leading-tight">24/7 com Velociclos PCM</span>
             </h1>
-            <p className="text-lg sm:text-xl text-[#b0b0b0] max-w-2xl leading-relaxed">
-              Descubra o poder do trading automatizado com inteligência artificial.
+            <p className="text-lg sm:text-xl text-[#bdc8d6] max-w-2xl leading-relaxed">
+              Explore ferramentas de automação e materiais educativos para conhecer o mercado financeiro.
             </p>
             <div className="flex flex-col sm:flex-row gap-8 items-start">
               <div className="flex flex-col">
-                <span className="text-2xl font-semibold text-[#0071e3]">Forex</span>
-                <span className="text-sm text-[#8a8a8d] max-w-[140px]">Mercado cambial global</span>
+                <span className="text-2xl font-semibold text-[#d8b456]">Forex</span>
+                <span className="text-sm text-[#8ea0b3] max-w-[140px]">Mercado cambial global</span>
               </div>
               <div className="flex flex-col">
-                <span className="text-2xl font-semibold text-[#0071e3]">Ouro</span>
-                <span className="text-sm text-[#8a8a8d] max-w-[140px]">Operações com XAU/USD</span>
+                <span className="text-2xl font-semibold text-[#d8b456]">Ouro</span>
+                <span className="text-sm text-[#8ea0b3] max-w-[140px]">Operações com XAU/USD</span>
               </div>
             </div>
             <div className="flex gap-6">
               <AppleButton href="/cursos" size="lg" aria-label="Ver cursos">
                 Cursos
               </AppleButton>
-              <AppleButton href="/ea" variant="primary" size="lg" aria-label="Conhecer o Expert Advisor Velociclos PCM">
+              <AppleButton href="/ea" variant="secondary" size="lg" aria-label="Conhecer o Expert Advisor Velociclos PCM">
                 Saiba sobre o E.A.
               </AppleButton>
             </div>

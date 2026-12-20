@@ -92,7 +92,7 @@ function FimatheExperienceGallery() {
 export default function MetodoFimathePage() {
   return (
     <>
-      <main className="bg-[#081321]">
+      <div className="bg-[#081321]">
         <section className="relative isolate overflow-hidden bg-[#081321] text-white" aria-label="Apresentação do Método Fimathe">
         <div className="absolute inset-0">
           <Image
@@ -217,7 +217,7 @@ export default function MetodoFimathePage() {
           </p>
         </div>
       </section>
-      </main>
+      </div>
     </>
   )
 }

@@ -55,7 +55,7 @@ export default async function VideosPage() {
   const { videos, failed } = await getAllVideos()
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-[#0a0a12] via-[#0f0f19] to-[#1a1f25]">
+    <div className="min-h-screen bg-gradient-to-b from-[#0a0a12] via-[#0f0f19] to-[#1a1f25]">
       <section className="relative py-20 overflow-hidden">
         <div className="absolute inset-0">
           <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-[#0071e3] rounded-full filter blur-[150px] opacity-[0.04]" />
@@ -121,6 +121,6 @@ export default async function VideosPage() {
           )}
         </div>
       </section>
-    </main>
+    </div>
   )
 }

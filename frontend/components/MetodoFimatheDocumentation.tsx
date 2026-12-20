@@ -28,7 +28,7 @@ export default function MetodoFimatheDocumentation() {
   }, [])
 
   return (
-    <main className="min-h-screen">
+    <div className="min-h-screen">
       <section className="relative py-20 overflow-hidden">
         <div className="absolute inset-0">
           <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-[#0071e3] rounded-full filter blur-[150px] opacity-[0.04]" />
@@ -89,6 +89,6 @@ export default function MetodoFimatheDocumentation() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }
