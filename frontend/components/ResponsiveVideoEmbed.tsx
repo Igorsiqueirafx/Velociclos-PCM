@@ -1,16 +1,19 @@
 ﻿'use client'
 
 import { useState, useCallback, useEffect, type ReactNode, useRef } from 'react'
+import Image from 'next/image'
 
 interface ResponsiveVideoEmbedProps {
   videoId: string
   title: string
+  poster?: string
   className?: string
   overlay?: ReactNode
   onReady?: () => void
   onClose?: () => void
   onEnded?: () => void
   autoplay?: boolean
+  activateOnMount?: boolean
   startTime?: number
   params?: Record<string, string | number>
 }
@@ -53,14 +56,14 @@ function useYouTubeEndListener(onEnded?: () => void) {
   }, [onEnded])
 }
 
-function useVideoState(videoId: string, startTime?: number) {
-  const [loading, setLoading] = useState(true)
+function useVideoState(videoId: string, startTime?: number, activateOnMount = false) {
+  const [loading, setLoading] = useState(activateOnMount)
   const [error, setError] = useState(false)
 
   useEffect(() => {
-    setLoading(true)
+    setLoading(activateOnMount)
     setError(false)
-  }, [videoId, startTime])
+  }, [videoId, startTime, activateOnMount])
 
   const handleLoad = useCallback(() => setLoading(false), [])
   const handleError = useCallback(() => {
@@ -79,28 +82,50 @@ function useVideoState(videoId: string, startTime?: number) {
 export default function ResponsiveVideoEmbed({
   videoId,
   title,
+  poster,
   className = '',
   overlay,
   onReady,
   onClose,
   onEnded,
   autoplay,
+  activateOnMount = false,
   startTime,
   params,
 }: ResponsiveVideoEmbedProps) {
   const origin = typeof window !== 'undefined' ? window.location.origin : ''
   const src = buildYouTubeUrl(videoId, { autoplay, startTime, params, origin })
   const iframeRef = useRef<HTMLIFrameElement>(null)
-  const { loading, error, handleLoad, handleError, retry } = useVideoState(videoId, startTime)
+  const [activatedVideoId, setActivatedVideoId] = useState<string | null>(
+    () => activateOnMount ? videoId : null
+  )
+  const [reloadKey, setReloadKey] = useState(0)
+  const isActivated = activatedVideoId === videoId
+  const { loading, error, handleLoad, handleError, retry } = useVideoState(videoId, startTime, activateOnMount)
 
   useYouTubeEndListener(onEnded)
+
+  useEffect(() => {
+    setActivatedVideoId(activateOnMount ? videoId : null)
+  }, [videoId, startTime, activateOnMount])
+
+  const activate = useCallback(() => {
+    retry()
+    setActivatedVideoId(videoId)
+    setReloadKey((key) => key + 1)
+  }, [retry, videoId])
+
+  const handleRetry = useCallback(() => {
+    retry()
+    setReloadKey((key) => key + 1)
+  }, [retry])
 
   const handleLoadWithReady = useCallback(() => {
     handleLoad()
     onReady?.()
   }, [handleLoad, onReady])
 
-  const iframeProps = {
+  const iframeProps: IframeProps = {
     src,
     title,
     iframeRef,
@@ -109,18 +134,104 @@ export default function ResponsiveVideoEmbed({
     onError: handleError,
   }
 
+  const wrapperClass = `relative aspect-video w-full bg-black ${className}`
+
+  if (!isActivated) {
+    return (
+      <div className={wrapperClass}>
+        <VideoLoadButton
+          title={title}
+          poster={poster}
+          autoplay={autoplay}
+          onActivate={activate}
+        />
+      </div>
+    )
+  }
+
   return (
-    <div className={`relative aspect-video w-full bg-black ${className}`}>
+    <div className={wrapperClass}>
+      <ActiveVideoPlayer
+        loading={loading}
+        error={error}
+        iframeProps={iframeProps}
+        reloadKey={reloadKey}
+        handleRetry={handleRetry}
+        overlay={overlay}
+        onClose={onClose}
+      />
+    </div>
+  )
+}
+
+function ActiveVideoPlayer({
+  loading,
+  error,
+  iframeProps,
+  reloadKey,
+  handleRetry,
+  overlay,
+  onClose,
+}: {
+  loading: boolean
+  error: boolean
+  iframeProps: IframeProps
+  reloadKey: number
+  handleRetry: () => void
+  overlay?: ReactNode
+  onClose?: () => void
+}) {
+  return (
+    <>
       {loading && !error && <LoadingSpinner />}
-
-      {error ? <ErrorState onRetry={retry} /> : <VideoIframe {...iframeProps} />}
-
+      {error ? <ErrorState onRetry={handleRetry} /> : <VideoIframe {...iframeProps} key={reloadKey} />}
       {overlay && !loading && !error && (
         <div className="absolute inset-0 pointer-events-none">{overlay}</div>
       )}
-
       {onClose && !loading && !error && <CloseButton onClose={onClose} />}
-    </div>
+    </>
+  )
+}
+
+function VideoLoadButton({
+  title,
+  poster,
+  autoplay,
+  onActivate,
+}: {
+  title: string
+  poster?: string
+  autoplay?: boolean
+  onActivate: () => void
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onActivate}
+      className="absolute inset-0 flex w-full items-center justify-center overflow-hidden bg-[#121212] text-white focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#0071e3]"
+      aria-label={`${autoplay ? 'Reproduzir' : 'Carregar player de'} vídeo: ${title}`}
+    >
+      {poster && (
+        <Image
+          src={poster}
+          alt=""
+          fill
+          className="object-cover"
+          sizes="100vw"
+        />
+      )}
+      <span className="absolute inset-0 bg-black/40" aria-hidden="true" />
+      <span className="relative flex flex-col items-center gap-3">
+        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#0071e3] shadow-lg">
+          <svg className="ml-1 h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </span>
+        <span className="rounded-full bg-black/70 px-3 py-1 text-xs font-medium">
+          {autoplay ? 'Reproduzir vídeo' : 'Carregar player'}
+        </span>
+      </span>
+    </button>
   )
 }
 
@@ -187,6 +298,7 @@ function ErrorState({ onRetry }: { onRetry: () => void }) {
         <p className="text-sm text-[#8a8a8d]">Não foi possível carregar o vídeo.</p>
         <button
           onClick={onRetry}
+          type="button"
           className="mt-3 px-4 py-2 bg-[#0071e3] text-white text-sm font-semibold rounded-lg hover:bg-[#005fd9] transition-colors"
         >
           Tentar novamente

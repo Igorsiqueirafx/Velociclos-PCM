@@ -2,14 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ===== APPLE DESIGN TOKENS - DARK MODE ===== */
+/* ===== VELOCICLOS / FIMATHE DESIGN TOKENS ===== */
 :root {
-  /* System Colors (Apple-style) */
-  --system-icon: #6567f1;
+  /* Brand colors */
+  --system-icon: #d8b456;
   --system-blue: #0071e3;
   --system-blue-active: #0062cc;
-  --system-indigo: #6567f1;
-  --system-purple: #a34bff;
+  --system-indigo: #4b7aa8;
+  --system-purple: #7466a8;
   --system-pink: #ff2d92;
   --system-red: #ff453a;
   --system-orange: #ff9500;
@@ -17,7 +17,7 @@
   --system-green: #34c759;
   --system-green-darker: #28a745;
 
-  /* System Gray Scale (Apple Dark) */
+  /* Neutral scale */
   --system-gray-0: #ffffff;
   --system-gray-1: #f2f2f7;
   --system-gray-2: #e5e5ea;
@@ -29,27 +29,27 @@
   --system-gray-8: #1e1e1f;
   --system-gray-9: #000000;
 
-  /* Velociclos Custom Colors */
-  --cor-fundo: #121212;
-  --cor-surface: #1e1e1e;
-  --cor-card: #252526;
-  --cor-card-elevado: #2c2c2e;
-  --cor-borda: #3a3a3c;
-  --cor-texto-principal: #e5e5e5;
-  --cor-texto-secundario: #b0b0b0;
-  --cor-texto-terciario: #8a8a8d;
-  --cor-accent: #0071e3;
-  --cor-accent-hover: #005fd9;
-  --cor-accent-light: #3a84ff;
-  --cor-sombra: rgba(0, 113, 227, 0.15);
-  --cor-sombra-colorida: rgba(0, 113, 227, 0.25);
+  /* Velociclos / Fimathe palette */
+  --cor-fundo: #081321;
+  --cor-surface: #0d1a2a;
+  --cor-card: #112238;
+  --cor-card-elevado: #172b42;
+  --cor-borda: #293d54;
+  --cor-texto-principal: #f3f6f8;
+  --cor-texto-secundario: #bdc8d6;
+  --cor-texto-terciario: #8ea0b3;
+  --cor-accent: #d8b456;
+  --cor-accent-hover: #c4a24a;
+  --cor-accent-light: #f0d98a;
+  --cor-sombra: rgba(216, 180, 86, 0.12);
+  --cor-sombra-colorida: rgba(216, 180, 86, 0.2);
   --cor-success: #34c759;
   --cor-warning: #ff9500;
   --cor-error: #ff453a;
 
   /* Typography */
-  --font-primary: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-primary: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
   /* Spacing Scale (4px grid) */
   --spacing-1: 0.25rem;   /* 4px */
@@ -84,8 +84,8 @@
   --shadow-inner: inset 0 1px 2px rgba(0, 0, 0, 0.1);
 
   /* Focus Ring */
-  --focus-ring: 0 0 0 3px rgba(0, 113, 227, 0.4);
-  --focus-ring-dark: 0 0 0 3px rgba(101, 103, 241, 0.5);
+  --focus-ring: 0 0 0 3px rgba(216, 180, 86, 0.5);
+  --focus-ring-dark: 0 0 0 3px rgba(216, 180, 86, 0.6);
 }
 
 /* ===== RESET ===== */
@@ -168,6 +168,11 @@ a {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+
+  .carousel-progress {
+    animation: none !important;
+    transform: scaleX(0) !important;
+  }
 }
 
 /* ===== TOUCH DEVICE OPTIMIZATIONS ===== */
@@ -193,7 +198,7 @@ a {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #0071e3;
+  background: var(--cor-accent);
 }
 
 /* ===== CUSTOM ANIMATIONS ===== */
@@ -479,11 +484,11 @@ a {
 }
 
 .gradient-accent {
-  background: linear-gradient(135deg, #0071e3 0%, #6567f1 100%);
+  background: linear-gradient(135deg, #d8b456 0%, #f0d98a 100%);
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, #0071e3 0%, #6567f1 100%);
+  background: linear-gradient(135deg, #d8b456 0%, #f0d98a 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -492,10 +497,20 @@ a {
 /* ===== FOCUS STYLES ===== */
 .focus-ring {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.4);
+  box-shadow: 0 0 0 3px rgba(216, 180, 86, 0.5);
   border-radius: var(--radius-md);
 }
 
 .focus-ring:focus-visible {
-  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.4);
+  box-shadow: 0 0 0 3px rgba(216, 180, 86, 0.5);
+}
+
+@keyframes carousel-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.carousel-progress {
+  animation: carousel-progress linear forwards;
+  transform-origin: left;
 }

@@ -64,7 +64,9 @@ export default function VideoThumbnail({
         <ResponsiveVideoEmbed
           videoId={videoId}
           title={title}
+          poster={thumbnail}
           autoplay
+          activateOnMount
           onClose={handleCloseClick}
         />
       ) : (

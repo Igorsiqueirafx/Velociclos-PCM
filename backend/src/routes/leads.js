@@ -3,6 +3,7 @@ const { validateBody } = require('../middleware/validation');
 const { rateLimit } = require('../middleware/rateLimiter');
 const { logError } = require('../middleware/logger');
 const { authMiddleware } = require('../middleware/auth');
+const { metric } = require('@vercel/functions');
 const router = express.Router();
 
 const leadRateLimit = rateLimit({ windowMs: 60000, max: 5 });
@@ -33,10 +34,14 @@ module.exports = (subscribersRepo) => {
     }
   });
 
-  router.post('/', leadRateLimit, validateBody(['email']), authMiddleware, async (req, res) => {
+  router.post('/', leadRateLimit, validateBody(['email']), async (req, res) => {
+    const startedAt = Date.now();
+    let outcome = 'error';
+
     try {
       const { email, name, phone, utm_campaign, utm_source, utm_medium, utm_content } = req.body;
       if (!email || !email.includes('@')) {
+        outcome = 'invalid';
         return res.status(400).json({ error: 'Email inválido' });
       }
 
@@ -52,6 +57,7 @@ module.exports = (subscribersRepo) => {
           ip_address: req.headers['x-forwarded-for']?.split(',')[0]?.trim() || req.headers['x-real-ip'] || null,
           user_agent: req.headers['user-agent'] || null,
         });
+        outcome = 'success';
         return res.json(updated);
       }
 
@@ -67,10 +73,14 @@ module.exports = (subscribersRepo) => {
         ip_address: req.headers['x-forwarded-for']?.split(',')[0]?.trim() || req.headers['x-real-ip'] || null,
         user_agent: req.headers['user-agent'] || null,
       });
+      outcome = 'success';
       res.status(201).json({ success: true, message: 'Lead salvo com sucesso!', data });
     } catch (error) {
       logError('leads:create', error);
       res.status(500).json({ error: 'Failed to save lead' });
+    } finally {
+      metric('leads.capture.requests', 1, { outcome });
+      metric('leads.capture.duration_ms', Date.now() - startedAt, { outcome });
     }
   });
 

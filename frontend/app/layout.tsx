@@ -1,11 +1,13 @@
 ﻿import './globals.css'
 import './glassify.css'
 import Script from 'next/script'
+import { Analytics } from '@vercel/analytics/next'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 
 export const metadata = {
   metadataBase: new URL('https://velociclos.vercel.app'),
+  title: 'Velociclos PCM - Automação de Mercado | Opere com Liberdade!',
   description: 'Automação de Mercado - Velociclos PCM. Opere com liberdade usando Expert Advisor, método Fimathe e cursos gratuitos.',
   keywords: 'trading, forex, ouro, expert advisor, automação, fimathe, cursos grátis',
   authors: [{ name: 'Velociclos' }],
@@ -49,10 +51,6 @@ export default async function RootLayout({
            rel="stylesheet"
            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
          />
-         <link
-           rel="stylesheet"
-           href="https://unpkg.com/boxicons@2.1.4/dist/css/boxicons.min.css"
-         />
          {process.env.NEXT_PUBLIC_GA_ID && (
            <>
              <Script
@@ -75,6 +73,7 @@ export default async function RootLayout({
           {children}
         </main>
         <Footer />
+        <Analytics />
       </body>
     </html>
   )
