@@ -88,7 +88,12 @@ export default function ResponsiveVideoEmbed({
   startTime,
   params,
 }: ResponsiveVideoEmbedProps) {
-  const origin = typeof window !== 'undefined' ? window.location.origin : ''
+  const [origin, setOrigin] = useState('')
+
+  useEffect(() => {
+    setOrigin(window.location.origin)
+  }, [])
+
   const src = buildYouTubeUrl(videoId, { autoplay, startTime, params, origin })
   const iframeRef = useRef<HTMLIFrameElement>(null)
   const { loading, error, handleLoad, handleError, retry } = useVideoState(videoId, startTime)
@@ -113,7 +118,7 @@ export default function ResponsiveVideoEmbed({
     <div className={`relative aspect-video w-full bg-black ${className}`}>
       {loading && !error && <LoadingSpinner />}
 
-      {error ? <ErrorState onRetry={retry} /> : <VideoIframe {...iframeProps} />}
+      {error ? <ErrorState onRetry={retry} /> : origin ? <VideoIframe {...iframeProps} /> : null}
 
       {overlay && !loading && !error && (
         <div className="absolute inset-0 pointer-events-none">{overlay}</div>
