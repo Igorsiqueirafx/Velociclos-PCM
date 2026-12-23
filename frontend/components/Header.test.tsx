@@ -24,6 +24,11 @@ describe('Header', () => {
     expect(screen.getByRole('link', { name: 'Sitemap' })).toHaveAttribute('href', '/sitemap')
   })
 
+  it('links Cursos to the history showcase route', () => {
+    render(<Header />)
+    expect(screen.getByRole('link', { name: 'Cursos' })).toHaveAttribute('href', '/cursos')
+  })
+
   it('toggles mobile menu when hamburger button is clicked', async () => {
     const user = userEvent.setup()
     render(<Header />)

@@ -31,6 +31,27 @@ test('footer exposes the cursos link', async ({ page }) => {
   await expect(cursosLink).toHaveText(/Cursos/)
 })
 
+test('Cursos route shows the Fimathe history showcase without hydration errors', async ({ page }) => {
+  const hydrationErrors: string[] = []
+  page.on('console', (message) => {
+    if (message.type() === 'error' && /hydration|didn't match/i.test(message.text())) {
+      hydrationErrors.push(message.text())
+    }
+  })
+
+  await page.goto('/cursos', { waitUntil: 'commit' })
+
+  await expect(page).toHaveURL(/\/cursos$/)
+  await expect(page.getByRole('heading', { level: 1, name: 'A história da Fimathe.' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'O ponto de partida' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Cursos', exact: true }).first()).toHaveAttribute('href', '/cursos')
+  const historyVideo = page.getByTitle('Fimathe: o legado de Marcelo Ferreira')
+  await expect(historyVideo).toHaveAttribute('src', /youtube-nocookie\.com/)
+  await expect(historyVideo).toHaveAttribute('src', /origin=http%3A%2F%2F127\.0\.0\.1%3A3000/)
+  await expect(page.getByRole('link', { name: 'Explorar vídeos' })).toHaveAttribute('href', '/cursos/videos')
+  expect(hydrationErrors).toEqual([])
+})
+
 test('sitemap lists public routes', async ({ page }) => {
   await page.goto('/sitemap')
   await expect(page.locator('main, footer').first()).toBeVisible()

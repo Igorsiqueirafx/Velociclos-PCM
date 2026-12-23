@@ -88,7 +88,12 @@ export default function ResponsiveVideoEmbed({
   startTime,
   params,
 }: ResponsiveVideoEmbedProps) {
-  const origin = typeof window !== 'undefined' ? window.location.origin : ''
+  const [origin, setOrigin] = useState('')
+
+  useEffect(() => {
+    setOrigin(window.location.origin)
+  }, [])
+
   const src = buildYouTubeUrl(videoId, { autoplay, startTime, params, origin })
   const iframeRef = useRef<HTMLIFrameElement>(null)
   const { loading, error, handleLoad, handleError, retry } = useVideoState(videoId, startTime)

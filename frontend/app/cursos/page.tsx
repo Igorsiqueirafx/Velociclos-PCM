@@ -1,79 +1,93 @@
-import { Metadata } from 'next'
-import { logEvent } from '@/lib/logging'
-import type { Course } from './CursosClient'
-import CursosHero from './CursosHero'
-import CursosClient from './CursosClient'
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import ResponsiveVideoEmbed from '@/components/ResponsiveVideoEmbed'
 import AppleButton from '@/components/AppleButton'
+import { HistoryHero, HistoryStory } from './HistorySections'
 
 export const metadata: Metadata = {
-  title: 'Cursos e Aulas - Velociclos PCM',
-  description: 'Acesse todas as aulas sobre o Método Fimathe. Cursos organizados por tema: Forex, Ouro, Análise Técnica e mais.',
+  title: 'A História da Fimathe - Velociclos PCM',
+  description: 'Conheça a história, a metodologia e o legado da Fimathe, criada por Marcelo Ferreira.',
   openGraph: {
-    title: 'Cursos e Aulas - Velociclos PCM',
-    description: 'Acesse todas as aulas sobre o Método Fimathe. Cursos organizados por tema: Forex, Ouro, Análise Técnica e mais.',
+    title: 'A História da Fimathe - Velociclos PCM',
+    description: 'Um olhar sobre a origem, o desenvolvimento e o legado da metodologia Fimathe.',
     type: 'website',
-    images: [{ url: '/og-cursos.png', width: 1200, height: 630 }],
+    images: [{ url: '/fimathe-history/marcelo-ferreira-estudio.png', alt: 'Marcelo Ferreira em estúdio' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Cursos e Aulas - Velociclos PCM',
-    description: 'Acesse todas as aulas sobre o Método Fimathe.',
-    images: ['/og-cursos.png'],
+    title: 'A História da Fimathe - Velociclos PCM',
+    description: 'Conheça a história, a metodologia e o legado da Fimathe.',
+    images: ['/fimathe-history/marcelo-ferreira-estudio.png'],
   },
 }
 
-export const dynamic = 'force-dynamic'
-
-async function getCourses() {
-  try {
-    const { apiGet } = await import('@/lib/api')
-    return await apiGet<Course[]>('/api/courses')
-  } catch (error) {
-    logEvent('courses_load', 'error', 'Failed to load courses', { error: error instanceof Error ? error.message : String(error) })
-    return []
-  }
-}
-
-export default async function CursosPage() {
-  const courses = await getCourses()
-
+export default function CursosPage() {
   return (
-    <main className="min-h-screen bg-gradient-to-b from-[#0a0a12] via-[#0f0f19] to-[#1a1f25]">
-      <CursosHero />
+    <div className="overflow-hidden bg-[#0a0a0a] text-[#f2f2f7]">
+      <HistoryHero />
+      <HistoryStory />
 
-      <section className="py-20">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-12">
-            <div>
-              <h2 className="text-3xl font-bold text-white mb-2">Cursos Disponíveis</h2>
-              <p className="text-[#a0a0a0]">Conteúdo direto do backend</p>
-            </div>
-          </div>
-
-          <CursosClient initialCourses={courses} />
-        </div>
-      </section>
-
-      <section className="py-20 bg-gradient-to-r from-[#0071e3]/10 via-[#0071e3]/5 to-transparent">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto">
-            <h2 className="text-3xl sm:text-4xl font-semibold text-white mb-4">
-              Procurando algo <span className="text-[#0071e3]">específico</span>?
-            </h2>
-            <p className="text-[#8a8a8d] text-lg mb-8">
-              Acesse os Momentos Chave para trechos rápidos ou o catálogo completo com todos os vídeos do canal.
+      <section
+        id="filme-da-historia"
+        className="scroll-mt-16 border-y border-white/10 bg-[#121212] py-16 sm:py-24"
+        aria-labelledby="film-title"
+      >
+        <div className="container mx-auto grid items-center gap-10 px-4 sm:px-6 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16 lg:px-8">
+          <div>
+            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-[#93c5fd]">
+              Em vídeo
             </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <AppleButton href="/cursos/momentos" size="lg" icon={<i className="fas fa-bolt" />}>
-                Ver Momentos Chave
+            <h2 id="film-title" className="text-balance text-3xl font-semibold leading-tight text-white sm:text-4xl">
+              Fimathe: o legado de Marcelo Ferreira.
+            </h2>
+            <p className="mt-5 text-pretty text-base leading-7 text-[#c6c6c8]">
+              Assista ao vídeo sobre a história e o legado da Fimathe, disponível nesta plataforma.
+            </p>
+          </div>
+          <div className="overflow-hidden rounded-2xl border border-white/10 bg-black shadow-2xl">
+            <ResponsiveVideoEmbed
+              videoId="HM0cOcrXwaM"
+              title="Fimathe: o legado de Marcelo Ferreira"
+              params={{ disablekb: '0', fs: '1' }}
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 sm:py-28" aria-labelledby="next-steps-title">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-8 border-t border-white/10 pt-8 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl">
+              <p className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-[#93c5fd]">
+                Continue explorando
+              </p>
+              <h2 id="next-steps-title" className="text-balance text-3xl font-semibold text-white sm:text-4xl">
+                A história é o começo.
+              </h2>
+              <p className="mt-4 text-pretty text-base leading-7 text-[#c6c6c8]">
+                Conheça os princípios do método ou explore os vídeos e momentos-chave da Fimathe.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <AppleButton href="/metodo-fimathe" size="lg">
+                Conhecer o método
               </AppleButton>
-              <AppleButton href="/cursos/videos" variant="secondary" size="lg" icon={<i className="fas fa-play-circle" />}>
-                Ver Todos os Vídeos
-              </AppleButton>
+              <Link
+                href="/cursos/videos"
+                className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/15 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-white/30 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071e3]"
+              >
+                Explorar vídeos
+              </Link>
+              <Link
+                href="/cursos/momentos"
+                className="inline-flex min-h-12 items-center justify-center rounded-xl px-4 py-3 text-sm font-semibold text-[#d1d1d6] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071e3]"
+              >
+                Momentos-chave
+              </Link>
             </div>
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }
