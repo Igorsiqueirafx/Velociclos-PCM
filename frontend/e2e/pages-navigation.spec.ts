@@ -33,6 +33,13 @@ test('footer exposes the cursos link', async ({ page }) => {
 
 test('Cursos route shows the Fimathe history showcase without hydration errors', async ({ page }) => {
   const hydrationErrors: string[] = []
+  const historyVideoNavigations: string[] = []
+
+  await page.route('https://www.youtube-nocookie.com/embed/HM0cOcrXwaM**', async (route) => {
+    historyVideoNavigations.push(route.request().url())
+    await route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>Video</title>' })
+  })
+
   page.on('console', (message) => {
     if (message.type() === 'error' && /hydration|didn't match/i.test(message.text())) {
       hydrationErrors.push(message.text())
@@ -48,6 +55,8 @@ test('Cursos route shows the Fimathe history showcase without hydration errors',
   const historyVideo = page.getByTitle('Fimathe: o legado de Marcelo Ferreira')
   await expect(historyVideo).toHaveAttribute('src', /youtube-nocookie\.com/)
   await expect(historyVideo).toHaveAttribute('src', /origin=http%3A%2F%2F127\.0\.0\.1%3A3000/)
+  await historyVideo.scrollIntoViewIfNeeded()
+  await expect.poll(() => historyVideoNavigations).toHaveLength(1)
   await expect(page.getByRole('link', { name: 'Explorar vídeos' })).toHaveAttribute('href', '/cursos/videos')
   expect(hydrationErrors).toEqual([])
 })

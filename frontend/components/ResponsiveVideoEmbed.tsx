@@ -118,7 +118,7 @@ export default function ResponsiveVideoEmbed({
     <div className={`relative aspect-video w-full bg-black ${className}`}>
       {loading && !error && <LoadingSpinner />}
 
-      {error ? <ErrorState onRetry={retry} /> : <VideoIframe {...iframeProps} />}
+      {error ? <ErrorState onRetry={retry} /> : origin ? <VideoIframe {...iframeProps} /> : null}
 
       {overlay && !loading && !error && (
         <div className="absolute inset-0 pointer-events-none">{overlay}</div>
