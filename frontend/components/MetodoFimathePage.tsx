@@ -26,7 +26,7 @@ function FimatheExperienceGallery() {
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#e0b84c]">
             Fimathe Experience
           </p>
-          <h2 id="experience-heading" className="text-balance font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
+          <h2 id="experience-heading" className="text-balance font-serif text-3xl font-semibold tracking-tight sm:text-4xl gradient-text">
             Aprendizado que acontece junto.
           </h2>
           <p className="mt-4 text-sm leading-6 text-[#c2cbd6] sm:text-base">
@@ -35,13 +35,14 @@ function FimatheExperienceGallery() {
         </div>
 
         <div className="grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
-          <figure className="group relative min-h-[20rem] overflow-hidden rounded-2xl border border-white/10 bg-[#0d1a2a]">
+          <figure className="group relative min-h-[20rem] overflow-hidden rounded-2xl glass-card border border-white/10 hover-lift">
             <Image
               src="/carrossel/13.webp"
               alt="Marcelo Ferreira durante um encontro do Fimathe Experience"
               fill
               sizes="(max-width: 1024px) 100vw, 58vw"
               className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+              priority
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#081321]/90 via-transparent to-transparent" aria-hidden="true" />
             <figcaption className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
@@ -53,7 +54,7 @@ function FimatheExperienceGallery() {
           </figure>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-            <figure className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 bg-[#0d1a2a]">
+            <figure className="group relative aspect-[4/3] overflow-hidden rounded-2xl glass-card border border-white/10 hover-lift">
               <Image
                 src="/carrossel/1.webp"
                 alt="Participantes em um encontro presencial do Método Fimathe Experience"
@@ -68,7 +69,7 @@ function FimatheExperienceGallery() {
               </figcaption>
             </figure>
 
-            <figure className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 bg-[#0d1a2a]">
+            <figure className="group relative aspect-[4/3] overflow-hidden rounded-2xl glass-card border border-white/10 hover-lift">
               <Image
                 src="/carrossel/4.webp"
                 alt="Participantes reunidos em um evento Fimathe"
@@ -107,13 +108,14 @@ export default function MetodoFimathePage() {
         </div>
         <div className="container relative z-10 mx-auto px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
           <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-            <div className="max-w-2xl">
+            <div className="max-w-2xl glass-card rounded-3xl p-8 sm:p-12 hover-lift overflow-hidden">
               <p className="mb-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#e0b84c]">
                 <span className="h-2 w-2 rounded-full bg-[#e0b84c]" aria-hidden="true" />
                 Metodologia Fimathe®
               </p>
               <h1 className="text-balance font-serif text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
-                Aprenda a ler o mercado com método.
+                Aprenda a ler o mercado com{' '}
+                <span className="gradient-text">método</span>.
               </h1>
               <p className="mt-6 max-w-xl text-base leading-7 text-[#c2cbd6] sm:text-lg">
                 Conheça a metodologia criada por Marcelo Ferreira em aulas públicas e conteúdo oficial, no seu ritmo.
@@ -173,8 +175,8 @@ export default function MetodoFimathePage() {
 
           <div className="grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
             {aulas.map((aula) => (
-              <article key={aula.id} className="group min-w-0">
-                <div className="aspect-video overflow-hidden rounded-xl border border-[#101b2a]/15 bg-[#101b2a] shadow-sm transition-shadow duration-300 group-hover:shadow-lg">
+              <article key={aula.id} className="group min-w-0 glass-card rounded-xl hover-lift overflow-hidden">
+                <div className="aspect-video overflow-hidden border border-[#101b2a]/15 bg-[#101b2a] shadow-sm transition-shadow duration-300 group-hover:shadow-lg">
                   <ResponsiveVideoEmbed
                     videoId={aula.videoId}
                     title={aula.title}
@@ -182,7 +184,7 @@ export default function MetodoFimathePage() {
                     params={{ showinfo: '0', iv_load_policy: '3', disablekb: '0', fs: '1' }}
                   />
                 </div>
-                <div className="pt-4">
+                <div className="pt-4 p-4">
                   <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#80631e]">Método Fimathe®</span>
                   <h3 className="mt-2 text-base font-semibold leading-snug text-[#101b2a] line-clamp-2">
                     {aula.title}

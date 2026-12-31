@@ -32,7 +32,7 @@ export function GlassModal({
         <div className="glass-modal-header">
           {title && <h3 className="glass-modal-title">{title}</h3>}
           {onClose && (
-            <button className="glass-modal-close-btn" onClick={onClose}>
+            <button className="glass-modal-close-btn" onClick={onClose} aria-label="Fechar">
               &times;
             </button>
           )}

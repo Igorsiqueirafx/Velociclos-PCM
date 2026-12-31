@@ -126,7 +126,6 @@ export default function Header() {
               href={item.href}
               prefetch={false}
               className="block rounded-xl px-4 py-3 text-sm font-medium text-[#c5ccd5] transition-colors duration-200 hover:bg-white/5 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d8b456]"
-              onClick={closeMenu}
             >
               {item.name}
             </Link>
