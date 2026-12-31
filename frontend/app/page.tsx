@@ -8,7 +8,7 @@ import CtaSection from './CtaSection'
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
+    <div className="min-h-screen">
       <HomeHero />
       <FeaturesSection />
       <FimatheExperience />
@@ -16,6 +16,6 @@ export default function Home() {
       <MediaLogos />
       <AboutMarcelo />
       <CtaSection />
-    </main>
+    </div>
   )
 }

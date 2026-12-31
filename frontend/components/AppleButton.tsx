@@ -13,6 +13,7 @@ interface AppleButtonProps {
   type?: 'button' | 'submit' | 'reset'
   disabled?: boolean
   className?: string
+  'aria-label'?: string
 }
 
 export default function AppleButton({
@@ -25,17 +26,18 @@ export default function AppleButton({
   type = 'button',
   disabled = false,
   className = '',
+  'aria-label': ariaLabel,
 }: AppleButtonProps) {
   const base =
-    'inline-flex items-center justify-center gap-2 font-medium rounded-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#0071e3] focus:ring-offset-2 focus:ring-offset-[#121212] disabled:opacity-50 disabled:cursor-not-allowed'
+    'inline-flex items-center justify-center gap-2 font-medium rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d8b456] focus-visible:ring-offset-2 focus-visible:ring-offset-[#081321] disabled:opacity-50 disabled:cursor-not-allowed'
 
   const variants = {
     primary:
-      'bg-[#0071e3] text-white hover:bg-[#0062cc] active:scale-[0.98] shadow-lg shadow-[#0071e3]/20',
+      'bg-[#d8b456] text-[#081321] font-semibold hover:bg-[#e6c46c] active:brightness-95 shadow-lg shadow-[#d8b456]/15',
     secondary:
-      'bg-white/5 text-white border border-white/10 hover:bg-white/10 active:scale-[0.98]',
+      'bg-white/5 text-white border border-white/10 hover:bg-white/10',
     ghost:
-      'bg-transparent text-[#b0b0b0] hover:text-white hover:bg-white/5 active:scale-[0.98]',
+      'bg-transparent text-[#bdc8d6] hover:text-white hover:bg-white/5',
   }
 
   const sizes = {
@@ -55,7 +57,7 @@ export default function AppleButton({
 
   if (href) {
     return (
-      <Link href={href} className={classes}>
+      <Link href={href} aria-label={ariaLabel} className={classes}>
         {content}
       </Link>
     )
@@ -66,6 +68,7 @@ export default function AppleButton({
       type={type}
       onClick={onClick}
       disabled={disabled}
+      aria-label={ariaLabel}
       className={classes}
     >
       {content}

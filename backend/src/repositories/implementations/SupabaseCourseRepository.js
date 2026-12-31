@@ -6,25 +6,15 @@ class SupabaseCourseRepository extends SupabaseBaseRepository {
   }
 
   async findPublished() {
-    const { data, error } = await supabase
-      .from(this.table)
-      .select('*')
-      .eq('is_published', true)
-      .order('order_index', { ascending: true });
-
-    if (error) throw error;
-    return data || [];
+    return this.findAll({
+      filter: { is_published: true },
+      orderBy: 'order_index',
+      ascending: true,
+    });
   }
 
   async findBySlug(slug) {
-    const { data, error } = await supabase
-      .from(this.table)
-      .select('*')
-      .eq('slug', slug)
-      .limit(1);
-
-    if (error) throw error;
-    return data && data[0] ? data[0] : null;
+    return this.findOne({ filter: { slug } });
   }
 }
 

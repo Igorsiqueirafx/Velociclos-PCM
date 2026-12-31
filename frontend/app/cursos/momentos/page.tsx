@@ -88,7 +88,7 @@ export default async function MomentosPage({
   const categoryInfo = MOMENT_CATEGORIES.find(c => c.id === currentCategory)
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-[#0a0a12] via-[#0f0f19] to-[#1a1f25]">
+    <div className="min-h-screen bg-gradient-to-b from-[#0a0a12] via-[#0f0f19] to-[#1a1f25]">
       {/* Hero Section */}
       <section className="relative py-20 overflow-hidden">
         <div className="absolute inset-0">
@@ -199,6 +199,6 @@ export default async function MomentosPage({
           )}
         </div>
       </section>
-    </main>
+    </div>
   )
 }

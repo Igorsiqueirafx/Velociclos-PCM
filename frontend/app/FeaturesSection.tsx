@@ -1,36 +1,46 @@
-'use client'
-
-import AppleCard from '@/components/AppleCard'
+import { Activity, BookOpen, Users } from 'lucide-react'
 
 export default function FeaturesSection() {
   return (
-    <section className="py-16 sm:py-20 bg-[#1e1e1e]" aria-labelledby="benefits-title">
+    <section className="border-y border-white/10 bg-[#0d1a2a] py-16 sm:py-20" aria-labelledby="benefits-title">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 id="benefits-title" className="sr-only">Benefícios da plataforma</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          <AppleCard className="p-8 text-center">
-            <div className="w-20 h-20 bg-gradient-to-br from-[#0071e3] to-[#6567f1] rounded-full flex items-center justify-center mx-auto mb-6">
-              <i className="fas fa-users text-2xl text-white" aria-hidden="true" />
+        <div className="mb-10 max-w-2xl">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#d8b456]">Conheça a plataforma</p>
+          <h2 id="benefits-title" className="text-balance text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            Aprendizado e ferramentas para explorar o mercado
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-10">
+          <article className="border-t border-white/15 pt-5">
+            <div className="mb-6 flex items-center justify-between text-[#d8b456]">
+              <span className="text-sm font-semibold tracking-[0.16em]">01</span>
+              <BookOpen aria-hidden="true" size={22} strokeWidth={1.7} />
             </div>
-            <h3 className="text-xl font-semibold text-white mb-3">Conta Real</h3>
-            <p className="text-[#8a8a8d] text-sm">Desenvolvido e refinado com experiências de operações reais do mercado financeiro.</p>
-          </AppleCard>
-
-          <AppleCard className="p-8 text-center">
-            <div className="w-20 h-20 bg-gradient-to-br from-[#0071e3] to-[#6567f1] rounded-full flex items-center justify-center mx-auto mb-6">
-              <i className="fas fa-chart-line text-2xl text-white" aria-hidden="true" />
+            <h3 className="mb-3 text-xl font-semibold text-white">Estude no seu ritmo</h3>
+            <p className="text-sm leading-6 text-[#bdc8d6]">
+              Acesse cursos, vídeos e documentação sobre o Método Fimathe e as ferramentas da plataforma.
+            </p>
+          </article>
+          <article className="border-t border-white/15 pt-5">
+            <div className="mb-6 flex items-center justify-between text-[#d8b456]">
+              <span className="text-sm font-semibold tracking-[0.16em]">02</span>
+              <Activity aria-hidden="true" size={22} strokeWidth={1.7} />
             </div>
-            <h3 className="text-xl font-semibold text-white mb-3">Método Comprovado</h3>
-            <p className="text-[#8a8a8d] text-sm">Os números mostram claramente que é possível construir uma renda consistente.</p>
-          </AppleCard>
-
-          <AppleCard className="p-8 text-center">
-            <div className="w-20 h-20 bg-gradient-to-br from-[#0071e3] to-[#6567f1] rounded-full flex items-center justify-center mx-auto mb-6">
-              <i className="fas fa-award text-2xl text-white" aria-hidden="true" />
+            <h3 className="mb-3 text-xl font-semibold text-white">Explore os recursos</h3>
+            <p className="text-sm leading-6 text-[#bdc8d6]">
+              Conheça materiais educativos sobre análise de mercado e automação de operações.
+            </p>
+          </article>
+          <article className="border-t border-white/15 pt-5">
+            <div className="mb-6 flex items-center justify-between text-[#d8b456]">
+              <span className="text-sm font-semibold tracking-[0.16em]">03</span>
+              <Users aria-hidden="true" size={22} strokeWidth={1.7} />
             </div>
-            <h3 className="text-xl font-semibold text-white mb-3">Receba em Dólares</h3>
-            <p className="text-[#8a8a8d] text-sm">Aprenda a escalar o seu capital em mesas proprietárias e alcance as suas metas profissionais.</p>
-          </AppleCard>
+            <h3 className="mb-3 text-xl font-semibold text-white">Veja a comunidade</h3>
+            <p className="text-sm leading-6 text-[#bdc8d6]">
+              Confira registros de encontros e eventos publicados na galeria Fimathe Experience.
+            </p>
+          </article>
         </div>
       </div>
     </section>

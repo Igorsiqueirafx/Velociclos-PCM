@@ -14,6 +14,10 @@ class SupabaseBaseRepository {
     this.table = table;
   }
 
+  async findById(id) {
+    return this.findOne({ filter: { id } });
+  }
+
   async findAll(options = {}) {
     const { filter = {}, orderBy = 'created_at', ascending = false } = options;
     let query = supabase.from(this.table).select('*');
@@ -67,6 +71,20 @@ class SupabaseBaseRepository {
     const { data, error } = await supabase.from(this.table).upsert(payload).select('*').single();
     if (error) throw error;
     return data;
+  }
+
+  async count(filter = {}) {
+    let query = supabase.from(this.table).select('*', { count: 'exact', head: true });
+
+    for (const [key, value] of Object.entries(filter)) {
+      if (value !== undefined && value !== null) {
+        query = query.eq(key, value);
+      }
+    }
+
+    const { count, error } = await query;
+    if (error) throw error;
+    return count || 0;
   }
 }
 

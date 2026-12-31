@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react'
 import Image from 'next/image'
+import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 
 const IMAGES = [
   { src: '/carrossel/1.webp', alt: 'Encontro presencial de alunos do Método Fimathe Experience' },
@@ -18,14 +19,11 @@ const IMAGES = [
 ]
 
 const AUTO_PLAY_DELAY = 6000
-const TRANSITION_DURATION = 500
 
 interface CarouselNavigationProps {
   currentIndex: number
   totalSlides: number
   isPlaying: boolean
-  _onPrev: () => void
-  _onNext: () => void
   onGoToSlide: (index: number) => void
   onTogglePlay: () => void
 }
@@ -34,22 +32,19 @@ function CarouselNavigation({
   currentIndex,
   totalSlides,
   isPlaying,
-  _onPrev,
-  _onNext,
   onGoToSlide,
   onTogglePlay,
 }: CarouselNavigationProps) {
   return (
     <div className="absolute bottom-0 left-0 right-0 flex flex-col items-center gap-4 p-4 pb-6">
-      <div className="flex items-center gap-2" role="tablist" aria-label="Selecionar foto do carrossel">
+      <div className="flex items-center gap-2" role="group" aria-label="Selecionar foto do carrossel">
         {Array.from({ length: totalSlides }).map((_, index) => (
           <button
             key={index}
             type="button"
-            role="tab"
-            aria-selected={index === currentIndex}
+            aria-current={index === currentIndex ? 'true' : undefined}
             aria-label={`Ir para foto ${index + 1}`}
-            className={`h-2 rounded-full transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#0071e3] focus:ring-offset-2 focus:ring-offset-black/50 ${index === currentIndex ? 'w-10 bg-[#0071e3]' : 'w-2 bg-white/40 hover:bg-white/70'}`}
+            className={`h-2 rounded-full transition-[width,background-color] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d8b456] focus-visible:ring-offset-2 focus-visible:ring-offset-black/50 ${index === currentIndex ? 'w-10 bg-[#d8b456]' : 'w-2 bg-white/40 hover:bg-white/70'}`}
             onClick={() => onGoToSlide(index)}
           />
         ))}
@@ -59,19 +54,10 @@ function CarouselNavigation({
         type="button"
         aria-label={isPlaying ? 'Pausar carrossel' : 'Retomar carrossel'}
         aria-pressed={isPlaying}
-        className="grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-black/50 text-white backdrop-blur-sm transition hover:border-[#0071e3] hover:bg-black/70 hover:text-[#0071e3] focus:outline-none focus:ring-2 focus:ring-[#0071e3]"
+        className="grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-black/50 text-white backdrop-blur-sm transition-colors hover:border-[#d8b456] hover:bg-black/70 hover:text-[#d8b456] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d8b456]"
         onClick={onTogglePlay}
       >
-        {isPlaying ? (
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <rect x="14" y="3" width="5" height="18" rx="1" />
-            <rect x="5" y="3" width="5" height="18" rx="1" />
-          </svg>
-        ) : (
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <polygon points="5 3 19 12 5 21 5 3" />
-          </svg>
-        )}
+        {isPlaying ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
       </button>
     </div>
   )
@@ -93,9 +79,9 @@ function CarouselThumbnails({ images, currentIndex, onGoToSlide }: CarouselThumb
             type="button"
             aria-label={`Ver miniatura ${index + 1}`}
             aria-current={index === currentIndex ? 'true' : 'false'}
-            className={`flex-shrink-0 relative aspect-[4/3] w-28 sm:w-40 overflow-hidden rounded-xl border-2 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#0071e3] ${index === currentIndex ? 'border-[#0071e3] opacity-100 ring-2 ring-[#0071e3]/50' : 'border-transparent opacity-60 hover:opacity-100'}`}
+            className={`flex-shrink-0 relative aspect-[4/3] w-28 sm:w-40 overflow-hidden rounded-xl border-2 transition-[opacity,border-color] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d8b456] ${index === currentIndex ? 'border-[#d8b456] opacity-100 ring-2 ring-[#d8b456]/50' : 'border-transparent opacity-60 hover:opacity-100'}`}
             onClick={() => onGoToSlide(index)}
-            scroll-snap-align="center"
+            style={{ scrollSnapAlign: 'center' }}
           >
             <Image src={image.src} alt="" aria-hidden="true" fill className="object-cover" />
           </button>
@@ -106,13 +92,21 @@ function CarouselThumbnails({ images, currentIndex, onGoToSlide }: CarouselThumb
 }
 
 interface CarouselProgressBarProps {
-  progress: number
+  currentIndex: number
+  isRunning: boolean
 }
 
-function CarouselProgressBar({ progress }: CarouselProgressBarProps) {
+function CarouselProgressBar({ currentIndex, isRunning }: CarouselProgressBarProps) {
   return (
-    <div className="absolute top-0 left-0 h-1 bg-[#3a3a3c] z-10 transition-all duration-500">
-      <div className="h-full bg-gradient-to-r from-[#0071e3] to-[#6567f1] transform origin-left transition-transform duration-500 ease-linear" style={{ transform: `scaleX(${progress / 100})` }} />
+    <div className="absolute inset-x-0 top-0 z-10 h-1 overflow-hidden bg-white/20" aria-hidden="true">
+      <div
+        key={currentIndex}
+        className="carousel-progress h-full bg-[#d8b456]"
+        style={{
+          animationDuration: `${AUTO_PLAY_DELAY}ms`,
+          animationPlayState: isRunning ? 'running' : 'paused',
+        }}
+      />
     </div>
   )
 }
@@ -128,7 +122,7 @@ function CarouselSlide({ image, index, currentIndex, totalSlides }: CarouselSlid
   const isActive = index === currentIndex
   return (
     <div
-      className={`absolute inset-0 h-full w-full overflow-hidden transition-opacity duration-[${TRANSITION_DURATION}ms] ease-in-out ${isActive ? 'opacity-100 z-10' : 'opacity-0 z-0'}`}
+      className={`absolute inset-0 h-full w-full overflow-hidden transition-opacity duration-500 ease-in-out ${isActive ? 'opacity-100 z-10' : 'opacity-0 z-0'}`}
       role="group"
       aria-roledescription="slide"
       aria-label={`${index + 1} de ${totalSlides}`}
@@ -149,35 +143,85 @@ function CarouselControls({ onPrev, onNext }: CarouselControlsProps) {
     <>
       <button
         type="button"
-        className="absolute left-4 top-1/2 -translate-y-1/2 hidden sm:flex h-12 w-12 place-items-center rounded-full border border-white/20 bg-black/50 text-white backdrop-blur-sm transition hover:border-[#0071e3] hover:bg-black/70 hover:text-[#0071e3] focus:outline-none focus:ring-2 focus:ring-[#0071e3] focus:ring-offset-2 focus:ring-offset-black/50"
+        className="absolute left-4 top-1/2 -translate-y-1/2 hidden sm:flex h-12 w-12 place-items-center rounded-full border border-white/20 bg-black/50 text-white backdrop-blur-sm transition-colors hover:border-[#d8b456] hover:bg-black/70 hover:text-[#d8b456] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d8b456] focus-visible:ring-offset-2 focus-visible:ring-offset-black/50"
         aria-label="Foto anterior"
         onClick={onPrev}
       >
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="m15 18-6-6 6-6" />
-        </svg>
+        <ChevronLeft size={24} aria-hidden="true" />
       </button>
       <button
         type="button"
-        className="absolute right-4 top-1/2 -translate-y-1/2 hidden sm:flex h-12 w-12 place-items-center rounded-full border border-white/20 bg-black/50 text-white backdrop-blur-sm transition hover:border-[#0071e3] hover:bg-black/70 hover:text-[#0071e3] focus:outline-none focus:ring-2 focus:ring-[#0071e3] focus:ring-offset-2 focus:ring-offset-black/50"
+        className="absolute right-4 top-1/2 -translate-y-1/2 hidden sm:flex h-12 w-12 place-items-center rounded-full border border-white/20 bg-black/50 text-white backdrop-blur-sm transition-colors hover:border-[#d8b456] hover:bg-black/70 hover:text-[#d8b456] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d8b456] focus-visible:ring-offset-2 focus-visible:ring-offset-black/50"
         aria-label="Próxima foto"
         onClick={onNext}
       >
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="m9 18 6-6-6-6" />
-        </svg>
+        <ChevronRight size={24} aria-hidden="true" />
       </button>
     </>
   )
 }
 
+function useCarouselPlayback(currentIndex: number, nextSlide: () => void) {
+  const [isPlaying, setIsPlaying] = useState(true)
+  const [isHovered, setIsHovered] = useState(false)
+  const [isFocused, setIsFocused] = useState(false)
+  const [isDocumentVisible, setIsDocumentVisible] = useState(true)
+  const remainingDelayRef = useRef(AUTO_PLAY_DELAY)
+  const timerStartedAtRef = useRef<number | null>(null)
+  const previousIndexRef = useRef(currentIndex)
+  const isAutoAdvanceActive = isPlaying && !isHovered && !isFocused && isDocumentVisible
+
+  useEffect(() => {
+    if (previousIndexRef.current !== currentIndex) {
+      previousIndexRef.current = currentIndex
+      remainingDelayRef.current = AUTO_PLAY_DELAY
+    }
+
+    if (!isAutoAdvanceActive) return
+
+    const delay = remainingDelayRef.current
+    timerStartedAtRef.current = performance.now()
+    const timeoutId = window.setTimeout(nextSlide, delay)
+    return () => {
+      window.clearTimeout(timeoutId)
+      if (timerStartedAtRef.current !== null) {
+        remainingDelayRef.current = Math.max(
+          0,
+          delay - (performance.now() - timerStartedAtRef.current),
+        )
+        timerStartedAtRef.current = null
+      }
+    }
+  }, [currentIndex, isAutoAdvanceActive, nextSlide])
+
+  useEffect(() => {
+    const updateVisibility = () => setIsDocumentVisible(document.visibilityState === 'visible')
+    updateVisibility()
+    document.addEventListener('visibilitychange', updateVisibility)
+    return () => document.removeEventListener('visibilitychange', updateVisibility)
+  }, [])
+
+  useEffect(() => {
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (motionPreference.matches) setIsPlaying(false)
+    const handlePreferenceChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setIsPlaying(false)
+    }
+    motionPreference.addEventListener('change', handlePreferenceChange)
+    return () => motionPreference.removeEventListener('change', handlePreferenceChange)
+  }, [])
+
+  const togglePlay = useCallback(() => {
+    setIsFocused(false)
+    setIsPlaying((playing) => !playing)
+  }, [])
+
+  return { isPlaying, isAutoAdvanceActive, setIsHovered, setIsFocused, togglePlay }
+}
+
 export default function FimatheExperience() {
   const [currentIndex, setCurrentIndex] = useState(0)
-  const [isPlaying, setIsPlaying] = useState(true)
-  const [progress, setProgress] = useState(0)
-  const [touchStart, setTouchStart] = useState<number | null>(null)
-  const progressIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
-  const autoPlayIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
+  const touchStartRef = useRef<number | null>(null)
 
   const nextSlide = useCallback(() => {
     setCurrentIndex((prev) => (prev + 1) % IMAGES.length)
@@ -191,89 +235,55 @@ export default function FimatheExperience() {
     setCurrentIndex(index)
   }, [])
 
-  useEffect(() => {
-    if (!isPlaying) return
-    
-    const startTime = Date.now()
-    const duration = AUTO_PLAY_DELAY
-    
-    progressIntervalRef.current = setInterval(() => {
-      const elapsed = Date.now() - startTime
-      setProgress(Math.min((elapsed / duration) * 100, 100))
-    }, 50)
-
-    autoPlayIntervalRef.current = setInterval(() => {
-      nextSlide()
-    }, AUTO_PLAY_DELAY)
-
-    return () => {
-      if (progressIntervalRef.current) clearInterval(progressIntervalRef.current)
-      if (autoPlayIntervalRef.current) clearInterval(autoPlayIntervalRef.current)
-    }
-  }, [isPlaying, nextSlide])
-
-  useEffect(() => {
-    setProgress(0)
-  }, [currentIndex])
-
-  useEffect(() => {
-    const handleMouseEnter = () => setIsPlaying(false)
-    const handleMouseLeave = () => setIsPlaying(true)
-    
-    const container = document.querySelector('[data-carousel-container]')
-    container?.addEventListener('mouseenter', handleMouseEnter)
-    container?.addEventListener('mouseleave', handleMouseLeave)
-    
-    return () => {
-      container?.removeEventListener('mouseenter', handleMouseEnter)
-      container?.removeEventListener('mouseleave', handleMouseLeave)
-    }
-  }, [])
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowLeft') prevSlide()
-      if (e.key === 'ArrowRight') nextSlide()
-      if (e.key === ' ') {
-        e.preventDefault()
-        setIsPlaying(!isPlaying)
-      }
-    }
-    document.addEventListener('keydown', handleKeyDown)
-    return () => document.removeEventListener('keydown', handleKeyDown)
-  }, [nextSlide, prevSlide, isPlaying])
+  const playback = useCarouselPlayback(currentIndex, nextSlide)
 
   const handleTouchStart = (e: React.TouchEvent) => {
-    setTouchStart(e.touches[0].clientX)
+    touchStartRef.current = e.touches[0]?.clientX ?? null
   }
 
   const handleTouchMove = (e: React.TouchEvent) => {
+    const touchStart = touchStartRef.current
     if (touchStart === null) return
     const touchX = e.touches[0].clientX
     const diff = touchStart - touchX
     if (Math.abs(diff) > 50) {
       if (diff > 0) nextSlide()
       else prevSlide()
-      setTouchStart(null)
+      touchStartRef.current = null
     }
   }
 
   const handleTouchEnd = () => {
-    setTouchStart(null)
+    touchStartRef.current = null
+  }
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.target !== event.currentTarget) return
+
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault()
+      prevSlide()
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault()
+      nextSlide()
+    } else if (event.key === ' ') {
+      event.preventDefault()
+      playback.togglePlay()
+    }
   }
 
   return (
-    <section className="bg-[#0a0a12] py-20" aria-labelledby="experience-title" data-carousel-container>
+    <section className="bg-[#081321] py-20" aria-labelledby="experience-title">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-10 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div className="max-w-xl">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.22em] text-[#3a84ff]">Fimathe Experience</p>
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.22em] text-[#d8b456]">Fimathe Experience</p>
             <h2 id="experience-title" className="text-3xl font-semibold text-white sm:text-4xl tracking-tight">Aprendizado que acontece junto</h2>
-            <p className="mt-4 text-base leading-7 text-[#8a8a8d]">Um pouco da comunidade, dos encontros e da experiência por trás do Método Fimathe.</p>
+            <p className="mt-4 text-base leading-7 text-[#bdc8d6]">Um pouco da comunidade, dos encontros e da experiência por trás do Método Fimathe.</p>
           </div>
-          <div className="text-sm text-[#8a8a8d]" aria-live="polite">
+          <div className="text-sm text-[#8a8a8d]">
             <span className="font-semibold text-white">{String(currentIndex + 1).padStart(2, '0')}</span>
-            <span className="mx-2 text-[#3a3a3c]">/</span>
+            <span className="mx-2 text-white/30">/</span>
             <span>{IMAGES.length}</span>
           </div>
         </div>
@@ -284,13 +294,23 @@ export default function FimatheExperience() {
             role="region"
             aria-roledescription="carousel"
             aria-label="Galeria de fotos do Fimathe Experience"
+            aria-live={playback.isAutoAdvanceActive ? 'off' : 'polite'}
             tabIndex={0}
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
             onTouchEnd={handleTouchEnd}
+            onMouseEnter={() => playback.setIsHovered(true)}
+            onMouseLeave={() => playback.setIsHovered(false)}
+            onFocus={() => playback.setIsFocused(true)}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                playback.setIsFocused(false)
+              }
+            }}
+            onKeyDown={handleKeyDown}
           >
             <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
-              <CarouselProgressBar progress={progress} />
+              <CarouselProgressBar currentIndex={currentIndex} isRunning={playback.isAutoAdvanceActive} />
 
               <div className="absolute inset-0">
                 {IMAGES.map((image, index) => (
@@ -309,11 +329,9 @@ export default function FimatheExperience() {
             <CarouselNavigation
               currentIndex={currentIndex}
               totalSlides={IMAGES.length}
-              isPlaying={isPlaying}
-              _onPrev={prevSlide}
-              _onNext={nextSlide}
+              isPlaying={playback.isPlaying}
               onGoToSlide={goToSlide}
-              onTogglePlay={() => setIsPlaying(!isPlaying)}
+              onTogglePlay={playback.togglePlay}
             />
           </div>
 

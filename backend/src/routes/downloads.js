@@ -2,12 +2,13 @@ const express = require('express');
 const { validateBody } = require('../middleware/validation');
 const { rateLimit } = require('../middleware/rateLimiter');
 const { logError } = require('../middleware/logger');
+const { authMiddleware } = require('../middleware/auth');
 const router = express.Router();
 
 const downloadRateLimit = rateLimit({ windowMs: 60000, max: 10 });
 
 module.exports = (downloadsRepo) => {
-  router.get('/', async (req, res) => {
+  router.get('/', authMiddleware, async (req, res) => {
     try {
       const data = await downloadsRepo.findAll({ orderBy: 'created_at', ascending: false });
       res.json(data);

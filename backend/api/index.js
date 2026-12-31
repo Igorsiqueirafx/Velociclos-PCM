@@ -1,4 +1,5 @@
 const { logError } = require('../src/middleware/logger');
+const { metric } = require('@vercel/functions');
 
 let app;
 let initError = null;
@@ -14,8 +15,6 @@ const handler = (req, res) => {
   if (initError || !app) {
     res.status(500).json({
       error: 'Server initialization failed',
-      message: initError ? initError.message : 'App not loaded',
-      stack: initError ? initError.stack : null
     });
     return;
   }
@@ -23,10 +22,9 @@ const handler = (req, res) => {
     return app(req, res);
   } catch (err) {
     logError('server:handler', err);
+    metric('api.handler.errors', 1, { outcome: 'error' });
     res.status(500).json({
       error: 'Handler error',
-      message: err.message,
-      stack: err.stack
     });
   }
 };

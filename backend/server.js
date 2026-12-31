@@ -69,7 +69,10 @@ function saveJSON(filePath, data) {
 
 // Initialize repositories with in-memory fallback for local development
 const useInMemory = process.env.USE_IN_MEMORY !== 'false';
-repositoryFactory.initialize({ useInMemory });
+repositoryFactory.initialize({
+  useInMemory,
+  useSupabase: !useInMemory,
+});
 const repos = repositoryFactory.getRepositories();
 
 const coursesRepo = repos.courses;
