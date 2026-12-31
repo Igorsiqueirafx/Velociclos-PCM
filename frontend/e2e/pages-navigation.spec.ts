@@ -1,4 +1,19 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Locator } from '@playwright/test'
+
+test.setTimeout(90_000) // dev server compila rotas sob demanda; páginas podem levar segundos
+
+// Em dev, o HTML pode chegar antes da hidratação. Um clique nesse momento é
+// perdido (o handler React ainda não está ligado), então aguarda a ação tomar
+// efeito e repete uma vez se necessário.
+async function clickWhenHydrated(locator: Locator) {
+  await locator.click()
+  try {
+    await expect(locator).toBeHidden({ timeout: 5_000 })
+  } catch {
+    await locator.click()
+    await expect(locator).toBeHidden({ timeout: 10_000 })
+  }
+}
 
 const publicPages = [
   '/',
@@ -54,9 +69,7 @@ test('Cursos route shows the Fimathe history showcase without hydration errors',
   await expect(page.getByRole('link', { name: 'Cursos', exact: true }).first()).toHaveAttribute('href', '/cursos')
   const playVideo = page.getByRole('button', { name: /Carregar player de vídeo: Fimathe/ })
   await expect(playVideo).toBeVisible()
-  await playVideo.click()
-
-  await expect(playVideo).toBeHidden()
+  await clickWhenHydrated(playVideo)
   const historyVideo = page.getByTitle('Fimathe: o legado de Marcelo Ferreira')
   await expect(historyVideo).toHaveAttribute('src', /youtube-nocookie\.com/, { timeout: 15000 })
   await expect(historyVideo).toHaveAttribute('src', /origin=http%3A%2F%2F127\.0\.0\.1%3A3000/, { timeout: 15000 })
