@@ -10,10 +10,10 @@ function VerificationError() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#0a0a12] via-[#121212] to-[#1a1a2e] flex items-center justify-center px-4">
       <div className="text-center max-w-md" role="alert">
-        <h1 className="text-2xl font-semibold text-white mb-3">Não foi possível verificar seu acesso</h1>
-        <p className="text-[#b0b0b0] mb-6">O serviço de verificação está temporariamente indisponível. Tente novamente mais tarde.</p>
+        <h1 className="text-2xl font-semibold text-white mb-3">NÃ£o foi possÃ­vel verificar seu acesso</h1>
+        <p className="text-[#b0b0b0] mb-6">O serviÃ§o de verificaÃ§Ã£o estÃ¡ temporariamente indisponÃ­vel. Tente novamente mais tarde.</p>
         <Link href="/" className="inline-flex items-center gap-2 px-6 py-3 bg-[#0071e3] text-white font-semibold rounded-lg">
-          Voltar ao início
+          Voltar ao inÃ­cio
         </Link>
       </div>
     </div>
